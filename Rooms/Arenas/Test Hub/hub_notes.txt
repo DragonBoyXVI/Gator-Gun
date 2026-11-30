@@ -1,0 +1,8 @@
+
+small area for the player to dick around it
+
+Access to:
+	panel to start a game
+	panel to see discovered weapons/upgrades/kobolds/etc
+	panel to see discovered lore notes, rewatch cutscenes, etc
+	shooting range?
