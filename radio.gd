@@ -8,6 +8,7 @@ extends Node;
 ## [br]
 ## sequence_node: [Node] - The node we add to the game world.
 signal add_sequence_requested( sequence_node: Node );
+## add_sequence_requested
 func request_add_sequence( sequence_node: Node ) -> void:
 	add_sequence_requested.emit( sequence_node );
 
@@ -19,6 +20,7 @@ func request_add_sequence( sequence_node: Node ) -> void:
 ## [br]
 ## screen_hidden: [bool] - True if the screen is hidden, false if shown.
 signal screen_fader_state_updated( screen_hidden: bool );
+## screen_fader_state_updated
 func update_screen_fader_state( screen_hidden: bool ) -> void:
 	screen_fader_state_updated.emit( screen_hidden );
 
@@ -26,16 +28,19 @@ func update_screen_fader_state( screen_hidden: bool ) -> void:
 ## [br]
 ## screen_fader_path: [String] - Path/UID to the fader.
 signal set_screen_fader_requested( screen_fader_path: String );
+## set_screen_fader_requested
 func request_set_screen_fader( screen_fader_path: String ) -> void:
 	set_screen_fader_requested.emit( screen_fader_path );
 
 ## Emitted when we want to hide the screen. [br]
 signal screen_fader_hide_screen_requested();
+## screen_fader_hide_screen_requested
 func request_screen_fader_hide_screen() -> void:
 	screen_fader_hide_screen_requested.emit();
 
 ## Emitted when we want to show the screen. [br]
 signal screen_fader_show_screen_requested();
+## screen_fader_show_screen_requested
 func request_screen_fader_show_screen() -> void:
 	screen_fader_show_screen_requested.emit();
 
@@ -47,6 +52,7 @@ func request_screen_fader_show_screen() -> void:
 ## [br]
 ## room: [ObjRoom2D] - The room we changed to.
 signal room_manager_changed_room( room: ObjRoom2D );
+## room_manager_changed_room
 func emit_room_manager_changed_room( room: ObjRoom2D ) -> void:
 	room_manager_changed_room.emit( room );
 
@@ -54,6 +60,7 @@ func emit_room_manager_changed_room( room: ObjRoom2D ) -> void:
 ## [br]
 ## room_path: [String] - Path/UID to the room.
 signal room_manager_change_room_requested( room_path: String );
+## room_manager_change_room_requested
 func request_room_manager_change_room( room_path: String ) -> void:
 	room_manager_change_room_requested.emit( room_path );
 
@@ -61,7 +68,20 @@ func request_room_manager_change_room( room_path: String ) -> void:
 ## [br]
 ## paused: [bool] - True to pause, false to unpause.
 signal room_manager_set_pause_state_requested( paused: bool );
+## room_manager_set_pause_state_requested
 func request_room_manager_set_pause_state( paused: bool ):
 	room_manager_set_pause_state_requested.emit( paused );
 
 #endregion Room Manager
+
+#region Camera
+
+## Emitted when a [Node2D] should be focused on by the camera system.[br]
+## [br]
+## node: [Node2D] - The node we need to focus on.
+signal camera_focus_node_requested( node: Node2D );
+## camera_focus_node_requested
+func request_camera_focus_on_node( node: Node2D ) -> void:
+	camera_focus_node_requested.emit( node );
+
+#endregion Camera

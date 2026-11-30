@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bfnhjulblk67y"]
 
 [ext_resource type="Texture2D" uid="uid://d3d886ls60isl" path="res://icon.svg" id="1_e81u5"]
-[ext_resource type="Script" uid="uid://bxf15x3xsh2vk" path="res://SoldierSystem/soldier_character.gd" id="1_ikgk0"]
+[ext_resource type="Script" uid="uid://1vdam4suq36q" path="res://SoldierSystem/test_player.gd" id="1_hpu0s"]
 [ext_resource type="Script" uid="uid://c1v720exdvjg1" path="res://DragonXVI-Godot/StateMachines/state_machine.gd" id="2_hpu0s"]
 [ext_resource type="Script" uid="uid://c7qryj8yhvw58" path="res://SoldierSystem/States/soldier_free.gd" id="3_412om"]
 [ext_resource type="Script" uid="uid://c8u0cdagfafwm" path="res://SoldierSystem/rotation_control.gd" id="3_d51t8"]
@@ -13,7 +13,9 @@
 radius = 48.0
 
 [node name="TestPlayer" type="CharacterBody2D" unique_id=388744757]
-script = ExtResource("1_ikgk0")
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("1_hpu0s")
 metadata/_custom_type_script = "uid://bxf15x3xsh2vk"
 
 [node name="StateMachine" type="Node" parent="." unique_id=975116033 node_paths=PackedStringArray("_initial_state")]
@@ -55,7 +57,3 @@ rotation = 0.7853982
 
 [node name="Sprite2D" type="Sprite2D" parent="CameraFocus" unique_id=2053340425]
 texture = ExtResource("8_hpu0s")
-
-[node name="Camera2D" type="Camera2D" parent="CameraFocus" unique_id=266162274]
-physics_interpolation_mode = 2
-position_smoothing_enabled = true

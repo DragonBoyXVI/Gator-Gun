@@ -22,10 +22,7 @@ const CAMERA_MAX_DIST := 256.0;
 	set( new ):
 		_model = new;
 		update_configuration_warnings();
-@export var _camera_focus: Node2D:
-	set( new ):
-		_camera_focus = new;
-		update_configuration_warnings();
+@export var _camera_focus: Node2D;
 
 
 func _get_configuration_warnings() -> PackedStringArray:
@@ -52,12 +49,16 @@ func _process( _delta: float ) -> void:
 	
 	_model.rotation = _rotation.get_current_rotation();
 	
+	if ( not _camera_focus ):
+		return;
+	
 	if ( _brain.mouse_mode ):
-		_camera_focus.global_position = _soldier.global_position.lerp( _soldier.get_global_mouse_position(), 0.5 );
+		const MOUSE_CAMERA_DIST_MULT := 0.25;
+		_camera_focus.global_position = _soldier.global_position.lerp( _soldier.get_global_mouse_position(), MOUSE_CAMERA_DIST_MULT );
 	else:
 		var vec := _brain.look_vector;
 		if ( vec.is_zero_approx() ):
-			vec = _brain.move_vector;
+			vec = _brain.move_vector * 0.25;
 		_camera_focus.position = vec * CAMERA_MAX_DIST;
 
 func _physics_process( delta: float ) -> void:
