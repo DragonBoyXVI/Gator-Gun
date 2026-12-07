@@ -13,8 +13,6 @@
 radius = 48.0
 
 [node name="TestPlayer" type="CharacterBody2D" unique_id=388744757]
-collision_layer = 0
-motion_mode = 1
 script = ExtResource("1_hpu0s")
 metadata/_custom_type_script = "uid://bxf15x3xsh2vk"
 
@@ -56,4 +54,5 @@ metadata/_custom_type_script = "uid://dqj08jljx4rgj"
 rotation = 0.7853982
 
 [node name="Sprite2D" type="Sprite2D" parent="CameraFocus" unique_id=2053340425]
+visible = false
 texture = ExtResource("8_hpu0s")

@@ -39,5 +39,5 @@ func _on_profile_menu_profile_loaded() -> void:
 	XVIControlAnimation.close_window( _profile_menu );
 	
 	var seq := ChangeRoomSequence.new();
-	seq.target_room_path = "res://Rooms/Arenas/Test Arena/test_arena.tscn";
+	seq.target_room_path = "res://Rooms/Test Hub/obj_test_hub.tscn"; # "res://Rooms/Arenas/Test Arena/test_arena.tscn";
 	Radio.request_add_sequence( seq );
