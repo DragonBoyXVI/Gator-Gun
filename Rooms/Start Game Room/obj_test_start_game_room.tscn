@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dvkfctswjngrp"]
+
+[ext_resource type="Script" uid="uid://dec65h6ee82p8" path="res://DragonXVI-Godot/RoomManagment/obj_room.gd" id="1_jhkek"]
+
+[node name="ObjTestStartGameRoom" type="Node2D" unique_id=1225577237]
+script = ExtResource("1_jhkek")
+metadata/_custom_type_script = "uid://dec65h6ee82p8"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1641323462]
+
+[node name="GameMode" type="Control" parent="CanvasLayer" unique_id=147201074]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Map" type="Control" parent="CanvasLayer" unique_id=189874068]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Loadout" type="Control" parent="CanvasLayer" unique_id=1093291196]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

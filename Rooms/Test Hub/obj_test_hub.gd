@@ -21,3 +21,8 @@ func _on_field_area_2d_body_entered( body: Node2D ) -> void:
 		return;
 	
 	print( "enter field!" );
+	
+	var seq := ChangeRoomSequence.new();
+	seq.target_room_path = "uid://dvkfctswjngrp";
+	
+	Radio.request_add_sequence( seq );
