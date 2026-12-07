@@ -133,6 +133,7 @@ Special={
 
 2d_physics/layer_1="Soldier Walls"
 2d_physics/layer_2="Bullet Walls"
+2d_physics/layer_6="Soldier Bodies"
 
 [physics]
 

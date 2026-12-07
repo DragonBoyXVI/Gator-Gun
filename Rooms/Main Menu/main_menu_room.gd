@@ -1,6 +1,5 @@
 @tool
 extends ObjRoom2D;
-class_name ObjMainMenuRoom;
 
 
 @export var _main_menu: ObjMainMenu;

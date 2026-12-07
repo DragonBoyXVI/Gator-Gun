@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dxc8xmpw0pskv"]
+
+[ext_resource type="Script" uid="uid://dec65h6ee82p8" path="res://DragonXVI-Godot/RoomManagment/obj_room.gd" id="1_5yy5j"]
+[ext_resource type="Texture2D" uid="uid://b5ribwh1tf45n" path="res://XVI-Godot-Assets/Images/Characters/brick.png" id="2_1601x"]
+
+[node name="ObjTestInventoryRoom" type="Node2D" unique_id=1010052166]
+script = ExtResource("1_5yy5j")
+metadata/_custom_type_script = "uid://dec65h6ee82p8"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1971966265]
+texture = ExtResource("2_1601x")

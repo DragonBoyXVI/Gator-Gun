@@ -1,12 +1,15 @@
 [gd_scene format=4 uid="uid://c757q32y4ytf2"]
 
-[ext_resource type="Script" uid="uid://dec65h6ee82p8" path="res://DragonXVI-Godot/RoomManagment/obj_room.gd" id="1_j2jeg"]
+[ext_resource type="Script" uid="uid://b6ku2ro3yq404" path="res://Rooms/Test Hub/obj_test_hub.gd" id="1_7hav7"]
 [ext_resource type="PackedScene" uid="uid://bfnhjulblk67y" path="res://SoldierSystem/test_player.tscn" id="3_7hav7"]
 [ext_resource type="TileSet" uid="uid://brwauuwanwxp6" path="res://Rooms/default_tileset.tres" id="3_62eay"]
 [ext_resource type="Script" uid="uid://chsbfkdi5mla" path="res://Rooms/Comps/camera_follow_node_2d.gd" id="4_7hav7"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ua5yu"]
+radius = 256.0
+
 [node name="ObjTestHub" type="Node2D" unique_id=1645497833]
-script = ExtResource("1_j2jeg")
+script = ExtResource("1_7hav7")
 metadata/_custom_type_script = "uid://dec65h6ee82p8"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=535880839]
@@ -30,6 +33,16 @@ theme_override_font_sizes/font_size = 64
 text = "LAB
 view inventory/unlocks/lore/etc"
 
+[node name="LabArea2D" type="Area2D" parent="Lab" unique_id=1376949983]
+position = Vector2(1944, 499)
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lab/LabArea2D" unique_id=750018714]
+position = Vector2(2, -7)
+shape = SubResource("CircleShape2D_ua5yu")
+
 [node name="Field" type="Node2D" parent="." unique_id=1808782938]
 
 [node name="Label" type="Label" parent="Field" unique_id=1669213265]
@@ -40,3 +53,16 @@ offset_bottom = 397.0
 theme_override_font_sizes/font_size = 64
 text = "FEILD
 start a game here"
+
+[node name="FieldArea2D" type="Area2D" parent="Field" unique_id=500773755]
+position = Vector2(-690, 395)
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Field/FieldArea2D" unique_id=1026570927]
+position = Vector2(2, -7)
+shape = SubResource("CircleShape2D_ua5yu")
+
+[connection signal="body_entered" from="Lab/LabArea2D" to="." method="_on_lab_area_2d_body_entered"]
+[connection signal="body_entered" from="Field/FieldArea2D" to="." method="_on_field_area_2d_body_entered"]
