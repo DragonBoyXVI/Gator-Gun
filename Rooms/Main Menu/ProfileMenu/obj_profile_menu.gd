@@ -36,20 +36,15 @@ func focus_menu() -> void:
 
 func _on_profile_maker_created_profile( profile: Profile )-> void:
 	
-	if ( not DirAccess.dir_exists_absolute( Profile.PROFILES_DIR_PATH ) ):
-		DirAccess.make_dir_recursive_absolute( Profile.PROFILES_DIR_PATH );
-	var file := FileAccess.open( Profile.PROFILES_DIR_PATH + "/" + profile.get_name_as_file(), FileAccess.WRITE );
-	file.store_string( XVIFuncs.resource_to_json( profile ) );
-	file.close();
-	
-	DirAccess.make_dir_recursive_absolute( Profile.PROFILES_DIR_PATH + "/" + profile.get_name_as_dir() );
+	ProfileManager.register_new_profile( profile );
 	
 	_profile_viewer.refresh.call_deferred();
 
 
 func _on_profile_viewer_profile_load_clicked( profile: Profile ) -> void:
 	
-	SaveManager.current_profile = profile;
+	#TODO
+	#SaveManager.current_profile = profile;
 	profile_loaded.emit();
 
 func _on_profile_viewer_profile_delete_clicked( profile: Profile ) -> void:

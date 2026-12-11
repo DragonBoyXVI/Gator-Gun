@@ -2,6 +2,18 @@
 extends Node;
 
 
+#region Data
+
+## Emitted when the current profile changes to a new one, or a detail about the
+## current profile changes. [br]
+## [br]
+## profile: [Profile] - The profile in question.
+signal profile_changed( profile: Profile );
+func emit_profile_changed( profile ) -> void:
+	profile_changed.emit( profile );
+
+#endregion Data
+
 #region Sequence
 
 ## Emitted when a node needs to be added to the game world root.[br]

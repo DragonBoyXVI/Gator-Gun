@@ -38,6 +38,12 @@ func get_completion_percent_as_text() -> String:
 func get_name_as_file() -> String:
 	return profile_name.replace( " ", "_" ) + ".json";
 
+func get_name_as_file_absolute() -> String:
+	return PROFILES_DIR_PATH + get_name_as_file();
+
 ## Comes with a slash at the end.
 func get_name_as_dir() -> String:
 	return profile_name.replace( " ", "_" ) + "/";
+
+func get_name_as_dir_absolute() -> String:
+	return PROFILES_DIR_PATH + get_name_as_dir();

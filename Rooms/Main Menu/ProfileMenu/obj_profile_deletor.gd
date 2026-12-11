@@ -45,7 +45,6 @@ func _on_yes_pressed() -> void:
 	if ( not _profile ):
 		return;
 	
-	DirAccess.remove_absolute( Profile.PROFILES_DIR_PATH + "/" + _profile.get_name_as_file() );
-	DirAccess.remove_absolute( Profile.PROFILES_DIR_PATH + "/" + _profile.get_name_as_dir() );
+	ProfileManager.delete_profile( _profile );
 	
 	profile_deleted.emit();
