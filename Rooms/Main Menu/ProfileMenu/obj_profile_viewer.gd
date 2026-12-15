@@ -1,4 +1,3 @@
-@tool
 extends PanelContainer;
 class_name ObjProfileViewer;
 ## Panel for viewing saved profiles.

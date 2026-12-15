@@ -1,4 +1,3 @@
-@tool
 extends PanelContainer;
 class_name ObjProfileMaker;
 ## Object used for making a new player profile.

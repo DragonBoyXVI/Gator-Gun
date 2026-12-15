@@ -1,0 +1,15 @@
+{
+	"locale": "en_US",
+	
+	"KEY_GAME_NAME": "Gator Gun",
+	
+	"KEY_CHOOSE_GAME_MODE": "Choose a game mode:",
+	
+	"KEY_GAME_STORY": "Story",
+	"KEY_GAME_ENDLESS": "Endless",
+	"KEY_GAME_SANDBOX": "Sandbox",
+	
+	"KEY_GAME_STORY_DESC": "Expirence a short story, and unlock maps as you play!",
+	"KEY_GAME_ENDLESS_DESC": "An endless onslaught! The game continues forever until you choose to quit, or fail trying to reach the highest score.\nChoose to quit in the shop to claim your full spoils.",
+	"KEY_GAME_SANDBOX_DESC": "A customizable sandbox that allows you to mess with enemies and developer tools.",
+}

@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://ben3v5bq8l7w6"]
+
+[ext_resource type="Theme" uid="uid://cnughvo6m8l6u" path="res://main_theme.tres" id="1_djxf0"]
+[ext_resource type="Script" uid="uid://dn0hiwwd5056q" path="res://Rooms/Start Game Room/game_mode_selector.gd" id="2_h65ov"]
+[ext_resource type="Script" uid="uid://dvjbxnc5fxgub" path="res://DragonXVI-Godot/MiscComps/focus_sort_box_container.gd" id="2_yba2s"]
+[ext_resource type="Script" uid="uid://cbarpmtx4eno0" path="res://DragonXVI-Godot/MiscComps/focus_control_on_visible.gd" id="3_ntof5"]
+[ext_resource type="Script" uid="uid://cfwviaehv2rcp" path="res://MenuComps/gator_button.gd" id="5_lp5ra"]
+
+[node name="GameModeSelector" type="Control" unique_id=392348601 node_paths=PackedStringArray("_option_button", "_done_button", "_desc_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_djxf0")
+script = ExtResource("2_h65ov")
+_option_button = NodePath("BoxContainer/PanelContainer/MarginContainer/FocusSortBoxContainer/OptionButton")
+_done_button = NodePath("BoxContainer/PanelContainer/MarginContainer/FocusSortBoxContainer/DoneButton")
+_desc_label = NodePath("BoxContainer/PanelContainer/MarginContainer/FocusSortBoxContainer/LabelDesc")
+
+[node name="BoxContainer" type="CenterContainer" parent="." unique_id=1253935429]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="BoxContainer" unique_id=1414750930]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="BoxContainer/PanelContainer" unique_id=34503630]
+layout_mode = 2
+
+[node name="FocusSortBoxContainer" type="BoxContainer" parent="BoxContainer/PanelContainer/MarginContainer" unique_id=876776283]
+layout_mode = 2
+vertical = true
+script = ExtResource("2_yba2s")
+metadata/_custom_type_script = "uid://dvjbxnc5fxgub"
+
+[node name="Label" type="Label" parent="BoxContainer/PanelContainer/MarginContainer/FocusSortBoxContainer" unique_id=210761223]
+layout_mode = 2
+text = "KEY_CHOOSE_GAME_MODE"
+horizontal_alignment = 1
+
+[node name="OptionButton" type="OptionButton" parent="BoxContainer/PanelContainer/MarginContainer/FocusSortBoxContainer" unique_id=247062513]
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+allow_reselect = true
+item_count = 3
+popup/item_0/text = "KEY_GAME_MODE_STORY"
+popup/item_0/id = 0
+popup/item_1/text = "KEY_GAME_MODE_ENDLESS"
+popup/item_1/id = 1
+popup/item_2/text = "KEY_GAME_MODE_SANDBOX"
+popup/item_2/id = 2
+
+[node name="FocusNodeOnVisible" type="Node" parent="BoxContainer/PanelContainer/MarginContainer/FocusSortBoxContainer/OptionButton" unique_id=1281894711 node_paths=PackedStringArray("_control")]
+script = ExtResource("3_ntof5")
+_control = NodePath("..")
+metadata/_custom_type_script = "uid://cbarpmtx4eno0"
+
+[node name="LabelDesc" type="Label" parent="BoxContainer/PanelContainer/MarginContainer/FocusSortBoxContainer" unique_id=1289997731]
+custom_minimum_size = Vector2(768, 0)
+layout_mode = 2
+text = "sasSAADSFSFFFFFFFFFFFF DSFSDFDSFSSDDDDDDDDFFS"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="DoneButton" type="Button" parent="BoxContainer/PanelContainer/MarginContainer/FocusSortBoxContainer" unique_id=149652336]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+text = "KEY_DONE"
+script = ExtResource("5_lp5ra")
+metadata/_custom_type_script = "uid://cfwviaehv2rcp"
